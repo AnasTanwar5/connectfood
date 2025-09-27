@@ -3,8 +3,11 @@ export const uploadMedia = async (file: File): Promise<string> => {
   const formData = new FormData();
   formData.append('media', file);
 
+  // Use environment variable for API URL or fallback to relative path
+  const apiUrl = import.meta.env.VITE_API_URL || '/api';
+
   try {
-    const response = await fetch('/api/media/upload', {
+    const response = await fetch(`${apiUrl}/media/upload`, {
       method: 'POST',
       body: formData,
     });

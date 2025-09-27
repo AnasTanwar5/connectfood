@@ -19,7 +19,10 @@ const Login = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      const res = await fetch("/api/auth/login", {
+      // Use environment variable for API URL or fallback to relative path
+      const apiUrl = import.meta.env.VITE_API_URL || '/api';
+      
+      const res = await fetch(`${apiUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

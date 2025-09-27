@@ -20,7 +20,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/media", mediaRoutes);
 
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/connectfood";
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || "mongodb://127.0.0.1:27017/connectfood";
 const PORT = process.env.PORT || 4000;
 
 mongoose

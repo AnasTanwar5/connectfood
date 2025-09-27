@@ -65,10 +65,15 @@ const Header = () => {
             className="text-foreground hover:text-primary transition-colors cursor-pointer"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById('about')?.scrollIntoView({ 
-                behavior: 'smooth',
-                block: 'start'
-              });
+              // Navigate to homepage first, then scroll to about section
+              navigate('/');
+              // Use setTimeout to ensure the page loads before scrolling
+              setTimeout(() => {
+                document.getElementById('about')?.scrollIntoView({ 
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+              }, 100);
             }}
           >
             About Us
